@@ -118,6 +118,9 @@ public class RouteController {
         avoidList.setItems(FXCollections.observableArrayList());        // Add waypoints
 
         drawEmptyMap();
+        GraphicsContext gc = mapCanvas.getGraphicsContext2D();
+        gc.setFill(Color.rgb(144, 238, 144, 0.2)); // light green with 20% opacity
+        gc.fillRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
     }
 
     /**
@@ -384,7 +387,9 @@ public class RouteController {
             // Regular Dijkstra - finds shortest route by distance
             findRouteWithDijkstra(startStation, endStation, waypointStations, stationsToAvoid);
         }
-
+        GraphicsContext gc = mapCanvas.getGraphicsContext2D();
+        gc.setFill(Color.rgb(144, 238, 144, 0.2)); // light green with 20% opacity
+        gc.fillRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
         // Note: The actual route finding, drawing, and display is handled by the
         // specific methods called above. Each method updates the UI accordingly.
     }
