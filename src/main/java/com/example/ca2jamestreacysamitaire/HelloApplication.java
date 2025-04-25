@@ -6,14 +6,15 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+
 public class HelloApplication extends Application {
 
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setMaximized(true);
-        stage.setTitle("Just Use Google Maps Instead");
+        Scene scene = new Scene(fxmlLoader.load(), 1190, 800);
+        stage.setTitle("This is what Google Maps is for");
         stage.setScene(scene);
         stage.show();
     }
