@@ -3,22 +3,107 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="com.example.ca2jamestreacysamitaire.RouteController"
-      >
+<BorderPane prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ca2jamestreacysamitaire.RouteController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
 
-    <Label text="Start Station:"/>
-    <ComboBox fx:id="startBox" prefWidth="300"/>
+    <left>
+        <VBox spacing="10" prefWidth="300">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
 
-    <Label text="End Station:"/>
-    <ComboBox fx:id="endBox" prefWidth="300"/>
+            <Label text="Start Station:" style="-fx-font-weight: bold"/>
+            <ComboBox fx:id="startBox" prefWidth="280"/>
 
-    <Label text="Penalty for Line Change:"/>
-    <TextField fx:id="penaltyField" promptText="e.g. 1.5" prefWidth="300"/>
+            <Label text="End Station:" style="-fx-font-weight: bold"/>
+            <ComboBox fx:id="endBox" prefWidth="280"/>
 
-    <Button text="Find Route" onAction="#handleFindRoute" maxWidth="300"/>
+            <Label text="Waypoints (Optional):" style="-fx-font-weight: bold"/>
+            <ListView fx:id="waypointsList" prefHeight="100" prefWidth="280"/>
+            <HBox spacing="5">
+                <ComboBox fx:id="waypointBox" prefWidth="200"/>
+                <Button text="Add" onAction="#handleAddWaypoint" prefWidth="75"/>
+            </HBox>
+            <Button text="Remove Selected" onAction="#handleRemoveWaypoint" prefWidth="280"/>
 
-    <Label text="Route Result:"/>
-    <TextArea fx:id="resultArea" prefRowCount="8" prefWidth="300" wrapText="true"/>
+            <Label text="Stations to Avoid (Optional):" style="-fx-font-weight: bold"/>
+            <ListView fx:id="avoidList" prefHeight="100" prefWidth="280"/>
+            <HBox spacing="5">
+                <ComboBox fx:id="avoidBox" prefWidth="200"/>
+                <Button text="Add" onAction="#handleAddAvoid" prefWidth="75"/>
+            </HBox>
+            <Button text="Remove Selected" onAction="#handleRemoveAvoid" prefWidth="280"/>
 
-</VBox>
+            <Label text="Route Finding Algorithm:" style="-fx-font-weight: bold"/>
+            <ComboBox fx:id="algorithmBox" prefWidth="280"/>
+
+            <Label text="Penalty for Line Change:" style="-fx-font-weight: bold"/>
+            <TextField fx:id="penaltyField" promptText="e.g. 1.5" prefWidth="280"/>
+
+            <Button text="Find Route" onAction="#handleFindRoute" prefWidth="280" style="-fx-font-weight: bold"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Label text="Route Map:" style="-fx-font-weight: bold"/>
+            <Pane fx:id="mapPane" prefHeight="500" prefWidth="600" style="-fx-background-color: #f0f0f0;">
+                <Canvas fx:id="mapCanvas" width="600" height="500"/>
+            </Pane>
+
+            <Label text="Route Details:" style="-fx-font-weight: bold"/>
+            <TreeView fx:id="routeTreeView" prefHeight="200" prefWidth="600"/>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="10" prefWidth="250">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Label text="Route Results:" style="-fx-font-weight: bold"/>
+            <TextArea fx:id="resultArea" prefHeight="400" prefWidth="230" wrapText="true"/>
+
+            <Label text="Route Statistics:" style="-fx-font-weight: bold"/>
+            <GridPane vgap="5" hgap="10">
+                <Label text="Total Distance:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="distanceLabel" text="0.0 km" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Number of Stations:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="stationsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Line Changes:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="changesLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+
+            <Label text="Line Colors:" style="-fx-font-weight: bold"/>
+            <GridPane vgap="5" hgap="10">
+                <Label text="U1:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="Red" style="-fx-text-fill: red;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="U2:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label text="Purple" style="-fx-text-fill: purple;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="U3:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label text="Orange" style="-fx-text-fill: orange;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="U4:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label text="Green" style="-fx-text-fill: green;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="U6:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label text="Brown" style="-fx-text-fill: brown;" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            </GridPane>
+        </VBox>
+    </right>
+</BorderPane>
