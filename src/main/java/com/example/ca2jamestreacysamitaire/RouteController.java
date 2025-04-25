@@ -7,156 +7,116 @@ import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 import javafx.scene.layout.Pane;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.cell.TextFieldTreeCell;
 
 import java.util.*;
 
-/**
- * This is the main controller class for the Vienna U-Bahn Route Finder application.
- * It handles the user interface interactions and coordinates the routing algorithms.
- * 
- * The controller allows users to:
- * - Select start and end stations
- * - Add waypoints (stations that must be visited)
- * - Add stations to avoid
- * - Choose a routing algorithm (BFS, DFS, Dijkstra, Dijkstra with penalty)
- * - Set a penalty for line changes
- * - Find and display routes on a map
- * 
- * The class uses the Graph, Station, and Edge classes to represent the U-Bahn network,
- * and the BFS, DFS, Dijkstra, and DijkstraWithPenalty classes to find routes.
- */
+// Graph, Station, and Edge classes to represent the U-Bahn network,
+// BFS, DFS, Dijkstra, and DijkstraWithPenalty classes to find routes.
+
 public class RouteController {
-    // UI Components - These are injected by JavaFX from the FXML file
 
     @FXML
-    private ComboBox<String> startBox;        // Dropdown for selecting the starting station
+    private ComboBox<String> startBox;
 
     @FXML
-    private ComboBox<String> endBox;          // Dropdown for selecting the destination station
+    private ComboBox<String> endBox;
 
     @FXML
-    private ComboBox<String> waypointBox;     // Dropdown for selecting waypoints to add
+    private ComboBox<String> waypointBox;
 
     @FXML
-    private ComboBox<String> avoidBox;        // Dropdown for selecting stations to avoid
+    private ComboBox<String> avoidBox;
 
     @FXML
-    private ComboBox<String> algorithmBox;    // Dropdown for selecting the routing algorithm
+    private ComboBox<String> algorithmBox;
 
     @FXML
-    private ListView<String> waypointsList;   // List view showing all selected waypoints
+    private ListView<String> waypointsList;
 
     @FXML
-    private ListView<String> avoidList;       // List view showing all stations to avoid
+    private ListView<String> avoidList;
 
     @FXML
-    private TextField penaltyField;           // Text field for entering the line change penalty
+    private TextField penaltyField;
 
     @FXML
-    private TextArea resultArea;              // Text area for displaying route results as text
+    private TextArea resultArea;
 
     @FXML
-    private TreeView<String> routeTreeView;   // Tree view for displaying the route in a hierarchical format
+    private TreeView<String> routeTreeView;
 
     @FXML
-    private Canvas mapCanvas;                 // Canvas for drawing the map and routes
+    private Canvas mapCanvas;
 
     @FXML
-    private Pane mapPane;                     // Container for the map canvas
+    private Pane mapPane;
 
     @FXML
-    private Label distanceLabel;              // Label for displaying the total route distance
+    private Label distanceLabel;
 
     @FXML
-    private Label stationsLabel;              // Label for displaying the number of stations in the route
+    private Label stationsLabel;
 
     @FXML
-    private Label changesLabel;               // Label for displaying the number of line changes in the route
+    private Label changesLabel;
 
-    // Data model and state
+    private Graph graph = new Graph();                    // Graph U-Bahn network
+    private Map<String, Color> lineColors = new HashMap<>();  // Display - Line names to colour for map.
 
-    private Graph graph = new Graph();                    // The graph representing the U-Bahn network
-    private Map<String, Color> lineColors = new HashMap<>();  // Map of line names to colors for display
+    // Map boundaries
+    private double minLat, maxLat;    // Min and max latitude
+    private double minLon, maxLon;    // Min and max longitude
 
-    // Map boundaries for drawing
-    private double minLat, maxLat;    // Minimum and maximum latitude values in the network
-    private double minLon, maxLon;    // Minimum and maximum longitude values in the network
-
-    /**
-     * Initializes the controller and sets up the UI components.
-     * This method is automatically called by JavaFX after the FXML file is loaded.
-     * It performs the following tasks:
-     * 1. Loads the U-Bahn network data from the CSV file
-     * 2. Sets up the colors for each U-Bahn line
-     * 3. Calculates the map boundaries for drawing
-     * 4. Populates the station dropdown lists
-     * 5. Sets up the algorithm selection dropdown
-     * 6. Initializes the UI components with default values
-     * 7. Draws the empty map
-     */
     @FXML
     public void initialize() {
-        // Step 1: Load the U-Bahn network data from the CSV file
-        // This creates all the stations and connections in our graph
-        CSVLoader.loadGraphFromCSV(graph, "stations.csv");
 
-        // Step 2: Set up the colors for each U-Bahn line
-        // These colors match the official Vienna U-Bahn map colors
-        lineColors.put("U1", Color.RED);      // U1 is red
-        lineColors.put("U2", Color.PURPLE);   // U2 is purple
-        lineColors.put("U3", Color.ORANGE);   // U3 is orange
-        lineColors.put("U4", Color.GREEN);    // U4 is green
-        lineColors.put("U6", Color.BROWN);    // U6 is brown
+        CSVLoader.loadGraphFromCSV(graph, "stations.csv"); //Load stations
 
-        // Step 3: Calculate the map boundaries for drawing
-        // This finds the minimum and maximum latitude and longitude values
-        // so we can scale the map correctly
+        // Colours for each U-Bahn line
+        lineColors.put("U1", Color.RED);
+        lineColors.put("U2", Color.PURPLE);
+        lineColors.put("U3", Color.ORANGE);
+        lineColors.put("U4", Color.GREEN);
+        lineColors.put("U6", Color.BROWN);
+
         calculateMapBoundaries();
 
-        // Step 4: Populate the station dropdown lists
-        // First, create a sorted list of all station names
+        // Add stations to combo boxes
         List<String> stationNames = new ArrayList<>();
         for (Station station : graph.getAllStations()) {
             stationNames.add(station.name);
         }
-        // Sort the names alphabetically for easier selection
+        // Sort alphabetically
         Collections.sort(stationNames);
 
-        // Add the station names to all the dropdown lists
         startBox.getItems().addAll(stationNames);
         endBox.getItems().addAll(stationNames);
         waypointBox.getItems().addAll(stationNames);
         avoidBox.getItems().addAll(stationNames);
 
-        // Step 5: Set up the algorithm selection dropdown
-        // Add all the available routing algorithms with descriptions
+        // Add to route selector
         algorithmBox.getItems().addAll(
-            "BFS (Fewest Stations)",           // Breadth-First Search finds routes with fewest stops
-            "DFS (Multiple Routes)",           // Depth-First Search finds multiple possible routes
-            "Dijkstra (Shortest Distance)",    // Dijkstra's algorithm finds the shortest route by distance
-            "Dijkstra with Penalty"            // Modified Dijkstra that penalizes line changes
+            "BFS (Fewest Stations)",           // Breadth-First Search fewest stops
+            "DFS (Multiple Routes)",           // Depth-First Search multiple routes
+            "Dijkstra (Shortest Distance)",    // Shortest route
+            "Dijkstra with Penalty"            // Shortest route w penalty
         );
-        // Set the default algorithm to Dijkstra (Shortest Distance)
-        algorithmBox.setValue("Dijkstra (Shortest Distance)");
 
-        // Step 6: Initialize the UI components with default values
-        // Set the default penalty for line changes
-        penaltyField.setText("1.0");
+        algorithmBox.setValue("Dijkstra (Shortest Distance)"); //default
+
+        penaltyField.setText("1.0"); //default
 
         // Initialize the route tree view with a placeholder message
         routeTreeView.setRoot(new TreeItem<>("No route calculated"));
         routeTreeView.setShowRoot(true);
         routeTreeView.setCellFactory(TextFieldTreeCell.forTreeView());
 
-        // Initialize the waypoints and avoid lists as empty observable lists
-        // (Observable lists automatically update the UI when they change)
-        waypointsList.setItems(FXCollections.observableArrayList());
-        avoidList.setItems(FXCollections.observableArrayList());
 
-        // Step 7: Draw the empty map
-        // This draws the U-Bahn network in gray before any route is calculated
+        // Observable for auto update
+        waypointsList.setItems(FXCollections.observableArrayList());        // Add waypoints
+        avoidList.setItems(FXCollections.observableArrayList());        // Add waypoints
+
         drawEmptyMap();
     }
 
