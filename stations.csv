@@ -1,31 +1,32 @@
 # Vienna U-Bahn Network Data
 # Format: from_station, lat1, lon1, to_station, lat2, lon2, line_name
+
 # Line U1 (Red)
-Leopoldau, 48.2767, 16.4139, Grossfeldsiedlung, 48.2697, 16.4097, U1
-Grossfeldsiedlung, 48.2697, 16.4097, Aderklaaer Strasse, 48.2631, 16.4056, U1
-Aderklaaer Strasse, 48.2631, 16.4056, Rennbahnweg, 48.2567, 16.4014, U1
+Leopoldau, 48.2767, 16.4139, Großfeldsiedlung, 48.2697, 16.4097, U1
+Großfeldsiedlung, 48.2697, 16.4097, Aderklaaer Straße, 48.2631, 16.4056, U1
+Aderklaaer Straße, 48.2631, 16.4056, Rennbahnweg, 48.2567, 16.4014, U1
 Rennbahnweg, 48.2567, 16.4014, Kagraner Platz, 48.2489, 16.4031, U1
 Kagraner Platz, 48.2489, 16.4031, Kagran, 48.2422, 16.4081, U1
 Kagran, 48.2422, 16.4081, Alte Donau, 48.2361, 16.4097, U1
-Alte Donau, 48.2361, 16.4097, Kaisermühlen, 48.2294, 16.4097, U1
-Kaisermühlen, 48.2294, 16.4097, Donauinsel, 48.2239, 16.4097, U1
-Donauinsel, 48.2239, 16.4097, Vorgartenstrasse, 48.2183, 16.4097, U1
-Vorgartenstrasse, 48.2183, 16.4097, Praterstern, 48.2183, 16.3972, U1
+Alte Donau, 48.2361, 16.4097, Kaisermühlen, 48.2329, 16.4165, U1
+Kaisermühlen, 48.2329, 16.4165, Donauinsel, 48.2239, 16.4097, U1
+Donauinsel, 48.2239, 16.4097, Vorgartenstraße, 48.2183, 16.4097, U1
+Vorgartenstraße, 48.2183, 16.4097, Praterstern, 48.2183, 16.3972, U1
 Praterstern, 48.2183, 16.3972, Nestroyplatz, 48.2153, 16.3847, U1
 Nestroyplatz, 48.2153, 16.3847, Schwedenplatz, 48.2125, 16.3778, U1
 Schwedenplatz, 48.2125, 16.3778, Stephansplatz, 48.2083, 16.3736, U1
-Stephansplatz, 48.2083, 16.3736, Karlsplatz, 48.2008, 16.3694, U1
-Karlsplatz, 48.2008, 16.3694, Taubstummengasse, 48.1958, 16.3694, U1
+Stephansplatz, 48.2083, 16.3736, Karlsplatz, 48.2007, 16.3689, U1
+Karlsplatz, 48.2007, 16.3689, Taubstummengasse, 48.1958, 16.3694, U1
 Taubstummengasse, 48.1958, 16.3694, Südtiroler Platz, 48.1875, 16.3694, U1
 Südtiroler Platz, 48.1875, 16.3694, Keplerplatz, 48.1819, 16.3736, U1
-Keplerplatz, 48.1819, 16.3736, Reumannplatz, 48.1736, 16.3778, U1
-Reumannplatz, 48.1736, 16.3778, Oberlaa, 48.1528, 16.4000, U1
+Keplerplatz, 48.1819, 16.3736, Reumannplatz, 48.1742, 16.3781, U1
+Reumannplatz, 48.1742, 16.3781, Oberlaa, 48.1528, 16.4000, U1
 
 # Line U2 (Purple)
 Seestadt, 48.2208, 16.5097, Aspern Nord, 48.2208, 16.5000, U2
-Aspern Nord, 48.2208, 16.5000, Hausfeldstrasse, 48.2208, 16.4903, U2
-Hausfeldstrasse, 48.2208, 16.4903, Aspernstrasse, 48.2208, 16.4806, U2
-Aspernstrasse, 48.2208, 16.4806, Donauspital, 48.2208, 16.4708, U2
+Aspern Nord, 48.2208, 16.5000, Hausfeldstraße, 48.2208, 16.4903, U2
+Hausfeldstraße, 48.2208, 16.4903, Aspernstraße, 48.2208, 16.4806, U2
+Aspernstraße, 48.2208, 16.4806, Donauspital, 48.2208, 16.4708, U2
 Donauspital, 48.2208, 16.4708, Hardeggasse, 48.2208, 16.4611, U2
 Hardeggasse, 48.2208, 16.4611, Stadlau, 48.2208, 16.4514, U2
 Stadlau, 48.2208, 16.4514, Donaustadtbrücke, 48.2208, 16.4417, U2
@@ -34,65 +35,65 @@ Donaumarina, 48.2208, 16.4319, Stadion, 48.2208, 16.4222, U2
 Stadion, 48.2208, 16.4222, Krieau, 48.2208, 16.4125, U2
 Krieau, 48.2208, 16.4125, Messe-Prater, 48.2208, 16.4028, U2
 Messe-Prater, 48.2208, 16.4028, Praterstern, 48.2183, 16.3972, U2
-Praterstern, 48.2183, 16.3972, Taborstrasse, 48.2153, 16.3875, U2
-Taborstrasse, 48.2153, 16.3875, Schottenring, 48.2153, 16.3778, U2
+Praterstern, 48.2183, 16.3972, Taborstraße, 48.2153, 16.3875, U2
+Taborstraße, 48.2153, 16.3875, Schottenring, 48.2153, 16.3778, U2
 Schottenring, 48.2153, 16.3778, Schottentor, 48.2125, 16.3694, U2
 Schottentor, 48.2125, 16.3694, Rathaus, 48.2097, 16.3611, U2
 Rathaus, 48.2097, 16.3611, Volkstheater, 48.2069, 16.3528, U2
 Volkstheater, 48.2069, 16.3528, Museumsquartier, 48.2042, 16.3583, U2
-Museumsquartier, 48.2042, 16.3583, Karlsplatz, 48.2008, 16.3694, U2
+Museumsquartier, 48.2042, 16.3583, Karlsplatz, 48.2007, 16.3689, U2
 
 # Line U3 (Orange)
-Ottakring, 48.2153, 16.3167, Kendlerstrasse, 48.2125, 16.3222, U3
-Kendlerstrasse, 48.2125, 16.3222, Hütteldorfer Strasse, 48.2097, 16.3278, U3
-Hütteldorfer Strasse, 48.2097, 16.3278, Johnstrasse, 48.2069, 16.3333, U3
-Johnstrasse, 48.2069, 16.3333, Schweglerstrasse, 48.2042, 16.3389, U3
-Schweglerstrasse, 48.2042, 16.3389, Westbahnhof, 48.2014, 16.3444, U3
+Ottakring, 48.2109, 16.3109, Kendlerstraße, 48.2125, 16.3222, U3
+Kendlerstraße, 48.2125, 16.3222, Hütteldorfer Straße, 48.2097, 16.3278, U3
+Hütteldorfer Straße, 48.2097, 16.3278, Johnstraße, 48.2069, 16.3333, U3
+Johnstraße, 48.2069, 16.3333, Schweglerstraße, 48.2042, 16.3389, U3
+Schweglerstraße, 48.2042, 16.3389, Westbahnhof, 48.2014, 16.3444, U3
 Westbahnhof, 48.2014, 16.3444, Zieglergasse, 48.1986, 16.3500, U3
 Zieglergasse, 48.1986, 16.3500, Neubaugasse, 48.1958, 16.3556, U3
 Neubaugasse, 48.1958, 16.3556, Volkstheater, 48.2069, 16.3528, U3
 Volkstheater, 48.2069, 16.3528, Herrengasse, 48.2097, 16.3667, U3
 Herrengasse, 48.2097, 16.3667, Stephansplatz, 48.2083, 16.3736, U3
 Stephansplatz, 48.2083, 16.3736, Stubentor, 48.2069, 16.3806, U3
-Stubentor, 48.2069, 16.3806, Landstrasse, 48.2042, 16.3875, U3
-Landstrasse, 48.2042, 16.3875, Rochusgasse, 48.2014, 16.3944, U3
+Stubentor, 48.2069, 16.3806, Landstraße, 48.2042, 16.3875, U3
+Landstraße, 48.2042, 16.3875, Rochusgasse, 48.2014, 16.3944, U3
 Rochusgasse, 48.2014, 16.3944, Kardinal-Nagl-Platz, 48.1986, 16.4014, U3
 Kardinal-Nagl-Platz, 48.1986, 16.4014, Schlachthausgasse, 48.1958, 16.4083, U3
 Schlachthausgasse, 48.1958, 16.4083, Erdberg, 48.1931, 16.4153, U3
 Erdberg, 48.1931, 16.4153, Gasometer, 48.1903, 16.4222, U3
-Gasometer, 48.1903, 16.4222, Zippererstrasse, 48.1875, 16.4292, U3
-Zippererstrasse, 48.1875, 16.4292, Simmering, 48.1847, 16.4361, U3
+Gasometer, 48.1903, 16.4222, Zippererstraße, 48.1875, 16.4292, U3
+Zippererstraße, 48.1875, 16.4292, Simmering, 48.1847, 16.4361, U3
 
 # Line U4 (Green)
-Hütteldorf, 48.1986, 16.2611, Ober St. Veit, 48.1958, 16.2694, U4
-Ober St. Veit, 48.1958, 16.2694, Unter St. Veit, 48.1931, 16.2778, U4
-Unter St. Veit, 48.1931, 16.2778, Braunschweiggasse, 48.1903, 16.2861, U4
-Braunschweiggasse, 48.1903, 16.2861, Hietzing, 48.1875, 16.2944, U4
-Hietzing, 48.1875, 16.2944, Schönbrunn, 48.1847, 16.3028, U4
-Schönbrunn, 48.1847, 16.3028, Meidling Hauptstrasse, 48.1819, 16.3111, U4
-Meidling Hauptstrasse, 48.1819, 16.3111, Längenfeldgasse, 48.1792, 16.3194, U4
+Hütteldorf, 48.1986, 16.2611, Ober St. Veit, 48.1922, 16.2761, U4
+Ober St. Veit, 48.1922, 16.2761, Unter St. Veit, 48.1908, 16.2859, U4
+Unter St. Veit, 48.1908, 16.2859, Braunschweiggasse, 48.1883, 16.2933, U4
+Braunschweiggasse, 48.1883, 16.2933, Hietzing, 48.1876, 16.3048, U4
+Hietzing, 48.1876, 16.3048, Schönbrunn, 48.1860, 16.3180, U4
+Schönbrunn, 48.1860, 16.3180, Meidling Hauptstrasse, 48.1833, 16.3289, U4
+Meidling Hauptstrasse, 48.1833, 16.3289, Längenfeldgasse, 48.1792, 16.3194, U4
 Längenfeldgasse, 48.1792, 16.3194, Margaretengürtel, 48.1764, 16.3278, U4
 Margaretengürtel, 48.1764, 16.3278, Pilgramgasse, 48.1736, 16.3361, U4
-Pilgramgasse, 48.1736, 16.3361, Kettenbrückengasse, 48.1708, 16.3444, U4
-Kettenbrückengasse, 48.1708, 16.3444, Karlsplatz, 48.2008, 16.3694, U4
-Karlsplatz, 48.2008, 16.3694, Stadtpark, 48.2042, 16.3806, U4
-Stadtpark, 48.2042, 16.3806, Landstrasse, 48.2042, 16.3875, U4
+Pilgramgasse, 48.1736, 16.3361, Kettenbrückengasse, 48.1968, 16.3612, U4
+Kettenbrückengasse, 48.1968, 16.3612, Karlsplatz, 48.2008, 16.3694, U4
+Karlsplatz, 48.2008, 16.3694, Stadtpark, 48.2025, 16.3791, U4
+Stadtpark, 48.2025, 16.3791, Landstrasse, 48.2042, 16.3875, U4
 Landstrasse, 48.2042, 16.3875, Schwedenplatz, 48.2125, 16.3778, U4
 Schwedenplatz, 48.2125, 16.3778, Schottenring, 48.2153, 16.3778, U4
 Schottenring, 48.2153, 16.3778, Rossauer Lände, 48.2208, 16.3694, U4
 Rossauer Lände, 48.2208, 16.3694, Friedensbrücke, 48.2264, 16.3611, U4
 Friedensbrücke, 48.2264, 16.3611, Spittelau, 48.2319, 16.3528, U4
-Spittelau, 48.2319, 16.3528, Heiligenstadt, 48.2375, 16.3444, U4
+Spittelau, 48.2319, 16.3528, Heiligenstadt, 48.2485, 16.3658, U4
 
 # Line U6 (Brown)
-Siebenhirten, 48.1375, 16.3333, Perfektastrasse, 48.1403, 16.3389, U6
-Perfektastrasse, 48.1403, 16.3389, Erlaaer Strasse, 48.1431, 16.3444, U6
-Erlaaer Strasse, 48.1431, 16.3444, Alterlaa, 48.1458, 16.3500, U6
-Alterlaa, 48.1458, 16.3500, Am Schöpfwerk, 48.1486, 16.3556, U6
-Am Schöpfwerk, 48.1486, 16.3556, Tscherttegasse, 48.1514, 16.3611, U6
-Tscherttegasse, 48.1514, 16.3611, Bahnhof Meidling, 48.1542, 16.3667, U6
-Bahnhof Meidling, 48.1542, 16.3667, Niederhofstrasse, 48.1569, 16.3722, U6
-Niederhofstrasse, 48.1569, 16.3722, Längenfeldgasse, 48.1792, 16.3194, U6
+Siebenhirten, 48.1303, 16.3097, Perfektastrasse, 48.1331, 16.3153, U6
+Perfektastrasse, 48.1331, 16.3153, Erlaaer Strasse, 48.1358, 16.3208, U6
+Erlaaer Strasse, 48.1358, 16.3208, Alterlaa, 48.1386, 16.3264, U6
+Alterlaa, 48.1386, 16.3264, Am Schöpfwerk, 48.1414, 16.3320, U6
+Am Schöpfwerk, 48.1414, 16.3320, Tscherttegasse, 48.1442, 16.3375, U6
+Tscherttegasse, 48.1442, 16.3375, Bahnhof Meidling, 48.1470, 16.3431, U6
+Bahnhof Meidling, 48.1470, 16.3431, Niederhofstrasse, 48.1497, 16.3486, U6
+Niederhofstrasse, 48.1497, 16.3486, Längenfeldgasse, 48.1792, 16.3194, U6
 Längenfeldgasse, 48.1792, 16.3194, Gumpendorfer Strasse, 48.1931, 16.3528, U6
 Gumpendorfer Strasse, 48.1931, 16.3528, Westbahnhof, 48.2014, 16.3444, U6
 Westbahnhof, 48.2014, 16.3444, Burggasse-Stadthalle, 48.2069, 16.3389, U6
@@ -108,3 +109,4 @@ Jägerstrasse, 48.2347, 16.3583, Dresdner Strasse, 48.2375, 16.3639, U6
 Dresdner Strasse, 48.2375, 16.3639, Handelskai, 48.2403, 16.3694, U6
 Handelskai, 48.2403, 16.3694, Neue Donau, 48.2431, 16.3750, U6
 Neue Donau, 48.2431, 16.3750, Floridsdorf, 48.2458, 16.3806, U6
+

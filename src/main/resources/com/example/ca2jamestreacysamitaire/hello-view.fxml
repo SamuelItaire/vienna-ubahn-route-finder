@@ -17,73 +17,73 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #679bf0;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ca2jamestreacysamitaire.RouteController">
+<BorderPane style="-fx-background-color: #679bf0;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ca2jamestreacysamitaire.RouteController">
     <padding>
         <Insets bottom="10" left="10" right="10" top="10" />
     </padding>
 
     <left>
-        <VBox prefWidth="300" spacing="10">
+        <VBox minWidth="250" maxWidth="350" spacing="10" fillWidth="true">
             <padding>
                 <Insets bottom="10" left="10" right="10" top="10" />
             </padding>
 
             <Label style="-fx-font-weight: bold" text="Start Station:" />
-            <ComboBox fx:id="startBox" prefWidth="280" />
+            <ComboBox fx:id="startBox" maxWidth="Infinity" />
 
             <Label style="-fx-font-weight: bold" text="End Station:" />
-            <ComboBox fx:id="endBox" prefWidth="280" />
+            <ComboBox fx:id="endBox" maxWidth="Infinity" />
 
             <Label style="-fx-font-weight: bold" text="Waypoints (Optional):" />
-            <ListView fx:id="waypointsList" prefHeight="100" prefWidth="280" style="-fx-background-color: #dedcd9;" />
+            <ListView fx:id="waypointsList" VBox.vgrow="ALWAYS" minHeight="100" style="-fx-background-color: #dedcd9;" />
             <HBox spacing="5">
-                <ComboBox fx:id="waypointBox" prefWidth="200" />
-                <Button onAction="#handleAddWaypoint" prefWidth="75" text="Add" />
+                <ComboBox fx:id="waypointBox" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                <Button onAction="#handleAddWaypoint" minWidth="75" text="Add" />
             </HBox>
-            <Button onAction="#handleRemoveWaypoint" prefWidth="280" text="Remove Selected" />
+            <Button onAction="#handleRemoveWaypoint" maxWidth="Infinity" text="Remove Selected" />
 
             <Label style="-fx-font-weight: bold" text="Stations to Avoid (Optional):" />
-            <ListView fx:id="avoidList" prefHeight="100" prefWidth="280" style="-fx-background-color: #dedcd9;" />
+            <ListView fx:id="avoidList" VBox.vgrow="ALWAYS" minHeight="100" style="-fx-background-color: #dedcd9;" />
             <HBox spacing="5">
-                <ComboBox fx:id="avoidBox" prefWidth="200" />
-                <Button onAction="#handleAddAvoid" prefWidth="75" text="Add" />
+                <ComboBox fx:id="avoidBox" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                <Button onAction="#handleAddAvoid" minWidth="75" text="Add" />
             </HBox>
-            <Button onAction="#handleRemoveAvoid" prefWidth="280" text="Remove Selected" />
+            <Button onAction="#handleRemoveAvoid" maxWidth="Infinity" text="Remove Selected" />
 
             <Label style="-fx-font-weight: bold" text="Route Finding Algorithm:" />
-            <ComboBox fx:id="algorithmBox" prefWidth="280" />
+            <ComboBox fx:id="algorithmBox" maxWidth="Infinity" />
 
             <Label style="-fx-font-weight: bold" text="Penalty for Line Change:" />
-            <TextField fx:id="penaltyField" prefWidth="280" promptText="e.g. 1.5" style="-fx-background-color: #dedcd9;" />
+            <TextField fx:id="penaltyField" maxWidth="Infinity" promptText="e.g. 1.5" style="-fx-background-color: #dedcd9;" />
 
-            <Button onAction="#handleFindRoute" prefWidth="280" style="-fx-font-weight: bold" text="Find Route" />
+            <Button onAction="#handleFindRoute" maxWidth="Infinity" style="-fx-font-weight: bold" text="Find Route" />
         </VBox>
     </left>
 
     <center>
-        <VBox spacing="10">
+        <VBox spacing="10" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
             <padding>
                 <Insets bottom="10" left="10" right="10" top="10" />
             </padding>
 
             <Label style="-fx-font-weight: bold" text="Full Route Map:" />
-            <Pane fx:id="mapPane" prefHeight="500" prefWidth="600" style="-fx-background-color: #f0f0f0;">
-                <Canvas fx:id="mapCanvas" height="500" width="600" />
+            <Pane fx:id="mapPane" VBox.vgrow="ALWAYS" style="-fx-background-color: #f0f0f0;">
+                <Canvas fx:id="mapCanvas" />
             </Pane>
 
             <Label style="-fx-font-weight: bold" text="Route Details:" />
-            <TreeView fx:id="routeTreeView" prefHeight="200" prefWidth="600" style="-fx-background-color: #dedcd9;" />
+            <TreeView fx:id="routeTreeView" VBox.vgrow="ALWAYS" minHeight="150" style="-fx-background-color: #dedcd9;" />
         </VBox>
     </center>
 
     <right>
-        <VBox prefWidth="250" spacing="10">
+        <VBox minWidth="200" maxWidth="300" spacing="10" fillWidth="true">
             <padding>
                 <Insets bottom="10" left="10" right="10" top="10" />
             </padding>
 
             <Label style="-fx-font-weight: bold" text="Route Results:" />
-            <TextArea fx:id="resultArea" prefHeight="400" prefWidth="230" style="-fx-background-color: #dedcd9;" wrapText="true" />
+            <TextArea fx:id="resultArea" VBox.vgrow="ALWAYS" minHeight="300" style="-fx-background-color: #dedcd9;" wrapText="true" />
 
             <Label style="-fx-font-weight: bold" text="Route Statistics:" />
             <GridPane hgap="10" vgap="5">

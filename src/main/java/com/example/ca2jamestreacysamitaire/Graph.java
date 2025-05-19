@@ -4,63 +4,33 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * This class represents the Vienna U-Bahn network as a graph.
- * A graph is a collection of stations (nodes) connected by edges (train lines).
- */
+// Represents the Vienna U-Bahn network as a graph of stations and connections
 class Graph {
-    // Store all stations in a map where the key is the station name and the value is the Station object
-    // This makes it easy to look up stations by name
+    // Maps station names to Station objects for quick lookup
     Map<String, Station> stations = new HashMap<>();
 
-    /**
-     * Adds a new station to the graph.
-     * If the station already exists, it won't be added again.
-     * 
-     * @param name The name of the station
-     * @param lat The latitude coordinate of the station
-     * @param lon The longitude coordinate of the station
-     */
+    // Adds a station to the graph if it doesn't already exist
     public void addStation(String name, double lat, double lon) {
-        // putIfAbsent only adds the station if it doesn't already exist in the map
         stations.putIfAbsent(name, new Station(name, lat, lon));
     }
 
-    /**
-     * Adds a connection (edge) between two stations.
-     * Since the U-Bahn network is undirected (trains can go both ways),
-     * we add the edge in both directions.
-     * 
-     * @param from The name of the first station
-     * @param to The name of the second station
-     * @param distance The distance between the stations
-     * @param line The U-Bahn line that connects these stations (e.g., "U1", "U2")
-     */
+    // Adds a bidirectional edge between two stations
     public void addEdge(String from, String to, double distance, String line) {
-        // Get the Station objects for both stations
         Station stationA = stations.get(from);
         Station stationB = stations.get(to);
 
-        // Add edges in both directions (from A to B and from B to A)
-        stationA.addEdge(new Edge(stationB, distance, line));
-        stationB.addEdge(new Edge(stationA, distance, line));
+        if (stationA != null && stationB != null) {
+            stationA.addEdge(new Edge(stationB, distance, line));
+            stationB.addEdge(new Edge(stationA, distance, line));
+        }
     }
 
-    /**
-     * Gets a station by its name.
-     * 
-     * @param name The name of the station to get
-     * @return The Station object, or null if no station with that name exists
-     */
+    // Returns the station with the given name
     public Station get(String name) {
         return stations.get(name);
     }
 
-    /**
-     * Gets all stations in the graph.
-     * 
-     * @return A collection of all Station objects
-     */
+    // Returns all stations in the network
     public Collection<Station> getAllStations() {
         return stations.values();
     }

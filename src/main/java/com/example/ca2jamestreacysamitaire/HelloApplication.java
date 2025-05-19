@@ -16,6 +16,7 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 1190, 800);
         stage.setTitle("This is what Google Maps is for");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 
