@@ -339,7 +339,7 @@ public class RouteController {
             findRouteWithDijkstra(startStation, endStation, waypointStations, stationsToAvoid);
         }
 
-        // Add a subtle green overlay to highlight the map area
+        // Add a green overlay to highlight the map area
         GraphicsContext gc = mapCanvas.getGraphicsContext2D();
 
         // We don't need to recalculate the drawing area here since drawRoute already does that
