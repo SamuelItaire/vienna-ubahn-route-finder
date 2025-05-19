@@ -2,8 +2,6 @@ package com.example.ca2jamestreacysamitaire;
 
 import java.util.*;
 
-// A simple benchmarking class for routing algorithms
-// Measures the execution time of different routing algorithms on the Vienna U-Bahn network
 public class RoutingBenchmark {
     private Graph graph;
     private String startStation;
@@ -37,7 +35,7 @@ public class RoutingBenchmark {
         System.out.println("End station: " + endStation);
         System.out.println("---------------------------------------------");
 
-        // Run each benchmark multiple times and take the average
+        // Run each benchmark and take the average
         int runs = 5;
 
         // BFS benchmark
