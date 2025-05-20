@@ -3,7 +3,6 @@ package com.example.ca2jamestreacysamitaire;
 import java.util.*;
 
 class DFS {
-    // Finds all possible routes between two stations
     public static List<List<String>> findAllRoutes(Graph graph, String start, String end) {
         List<List<String>> allRoutes = new ArrayList<>();
         dfsHelper(graph, start, end, new HashSet<>(), new ArrayList<>(), allRoutes);
@@ -27,7 +26,6 @@ class DFS {
             }
         }
 
-        // Backtrack to explore new paths
         visitedStations.remove(currentStation);
         currentPath.remove(currentPath.size() - 1);
     }

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Set;
 
 class Station {
-    // Basic station information
     String name;
     double lat, lon;
 

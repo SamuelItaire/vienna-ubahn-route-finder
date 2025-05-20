@@ -6,31 +6,24 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Collection;
 
-// Tests for the Graph class which represents the metro network
 class GraphTest {
     private Graph graph;
 
-    // Sets up a test graph with three stations and two connections for testing
     @BeforeEach
     void setUp() {
         graph = new Graph();
-        // Add some test stations
         graph.addStation("Station1", 48.2, 16.3);
         graph.addStation("Station2", 48.3, 16.4);
         graph.addStation("Station3", 48.4, 16.5);
 
-        // Add some test edges
         graph.addEdge("Station1", "Station2", 1.0, "U1");
         graph.addEdge("Station2", "Station3", 1.5, "U1");
     }
 
-    // Tests adding a new station to the graph
     @Test
     void testAddStation() {
-        // Add a new station
         graph.addStation("Station4", 48.5, 16.6);
 
-        // Verify it was added
         Station station = graph.get("Station4");
         assertNotNull(station);
         assertEquals("Station4", station.name);
@@ -38,14 +31,10 @@ class GraphTest {
         assertEquals(16.6, station.lon);
     }
 
-    // Tests adding a new edge between stations in the graph
-    // Verifies that edges are added in both directions (undirected graph)
     @Test
     void testAddEdge() {
-        // Add a new edge
         graph.addEdge("Station1", "Station3", 2.0, "U2");
 
-        // Verify it was added to both stations (since it's an undirected graph)
         Station station1 = graph.get("Station1");
         Station station3 = graph.get("Station3");
 
@@ -70,8 +59,6 @@ class GraphTest {
         assertTrue(foundEdgeInStation3);
     }
 
-    // Tests retrieving a station by name from the graph
-    // Also tests behavior when requesting a non-existent station
     @Test
     void testGetStation() {
         Station station = graph.get("Station1");
@@ -80,12 +67,9 @@ class GraphTest {
         assertEquals(48.2, station.lat);
         assertEquals(16.3, station.lon);
 
-        // Test getting a non-existent station
         assertNull(graph.get("NonExistentStation"));
     }
 
-    // Tests retrieving all stations from the graph
-    // Verifies that all expected stations are present in the collection
     @Test
     void testGetAllStations() {
         Collection<Station> stations = graph.getAllStations();

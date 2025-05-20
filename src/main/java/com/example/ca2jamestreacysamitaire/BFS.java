@@ -3,7 +3,6 @@ package com.example.ca2jamestreacysamitaire;
 import java.util.*;
 
 class BFS {
-    // Finds the shortest route (fewest stations) between two stations
     public static List<String> findShortestRoute(Graph graph, String start, String end) {
         Queue<List<String>> pathQueue = new LinkedList<>();
         Set<String> visitedStations = new HashSet<>();

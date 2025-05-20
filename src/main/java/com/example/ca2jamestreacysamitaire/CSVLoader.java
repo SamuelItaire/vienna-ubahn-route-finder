@@ -4,8 +4,6 @@ import java.io.File;
 import java.util.Scanner;
 
 class CSVLoader {
-    // Loads the U-Bahn network data from a CSV file
-    // Format: from_station, lat1, lon1, to_station, lat2, lon2, line_name
     public static void loadGraphFromCSV(Graph graph, String path) {
         try (Scanner scanner = new Scanner(new File(path))) {
             while (scanner.hasNextLine()) {
@@ -27,7 +25,6 @@ class CSVLoader {
                     graph.addStation(fromStation, latitude1, longitude1);
                     graph.addStation(toStation, latitude2, longitude2);
 
-                    // Approximate distance between the two stations
                     double distance = Math.sqrt(
                             Math.pow(latitude1 - latitude2, 2) +
                                     Math.pow(longitude1 - longitude2, 2)

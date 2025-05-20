@@ -9,24 +9,18 @@ public class RoutingBenchmark {
     private Set<String> stationsToAvoid;
     private List<String> waypoints;
 
-    // Initialize the benchmark with the Vienna U-Bahn network
     public void setup() {
-        // Load the Vienna U-Bahn network
         graph = new Graph();
         CSVLoader.loadGraphFromCSV(graph, "stations.csv");
 
-        // Choose start and end stations that are far apart
-        startStation = "Leopoldau";  // U1 line start
-        endStation = "Oberlaa";      // U1 line end
+        startStation = "Leopoldau";
+        endStation = "Oberlaa";
 
-        // Stations to avoid (empty for benchmarking)
         stationsToAvoid = new HashSet<>();
 
-        // Waypoints (empty for basic benchmarking)
         waypoints = new ArrayList<>();
     }
 
-    // Run all benchmarks and print the results
     public void runAllBenchmarks() {
         setup();
 
@@ -35,38 +29,32 @@ public class RoutingBenchmark {
         System.out.println("End station: " + endStation);
         System.out.println("---------------------------------------------");
 
-        // Run each benchmark and take the average
         int runs = 5;
 
-        // BFS benchmark
         long bfsTotal = 0;
         for (int i = 0; i < runs; i++) {
             bfsTotal += benchmarkBFS();
         }
-        double bfsAvg = bfsTotal / (double) runs / 1_000_000.0; // Convert to milliseconds
+        double bfsAvg = bfsTotal / (double) runs / 1_000_000.0;
 
-        // DFS benchmark
         long dfsTotal = 0;
         for (int i = 0; i < runs; i++) {
             dfsTotal += benchmarkDFS();
         }
-        double dfsAvg = dfsTotal / (double) runs / 1_000_000.0; // Convert to milliseconds
+        double dfsAvg = dfsTotal / (double) runs / 1_000_000.0;
 
-        // Dijkstra benchmark
         long dijkstraTotal = 0;
         for (int i = 0; i < runs; i++) {
             dijkstraTotal += benchmarkDijkstra();
         }
-        double dijkstraAvg = dijkstraTotal / (double) runs / 1_000_000.0; // Convert to milliseconds
+        double dijkstraAvg = dijkstraTotal / (double) runs / 1_000_000.0;
 
-        // Dijkstra with penalty benchmark
         long dijkstraPenaltyTotal = 0;
         for (int i = 0; i < runs; i++) {
             dijkstraPenaltyTotal += benchmarkDijkstraWithPenalty();
         }
-        double dijkstraPenaltyAvg = dijkstraPenaltyTotal / (double) runs / 1_000_000.0; // Convert to milliseconds
+        double dijkstraPenaltyAvg = dijkstraPenaltyTotal / (double) runs / 1_000_000.0;
 
-        // Print results
         System.out.println("Algorithm\t\tAverage Time (ms)");
         System.out.println("---------------------------------------------");
         System.out.printf("BFS\t\t\t%.2f\n", bfsAvg);
@@ -75,8 +63,6 @@ public class RoutingBenchmark {
         System.out.printf("Dijkstra+Penalty\t%.2f\n", dijkstraPenaltyAvg);
     }
 
-    // Benchmark the BFS algorithm
-    // Returns execution time in nanoseconds
     public long benchmarkBFS() {
         long startTime = System.nanoTime();
         BFS.findShortestRoute(graph, startStation, endStation);
@@ -84,8 +70,6 @@ public class RoutingBenchmark {
         return endTime - startTime;
     }
 
-    // Benchmark the DFS algorithm
-    // Returns execution time in nanoseconds
     public long benchmarkDFS() {
         long startTime = System.nanoTime();
         DFS.findAllRoutes(graph, startStation, endStation);
@@ -93,8 +77,6 @@ public class RoutingBenchmark {
         return endTime - startTime;
     }
 
-    // Benchmark the Dijkstra algorithm
-    // Returns execution time in nanoseconds
     public long benchmarkDijkstra() {
         long startTime = System.nanoTime();
         Dijkstra.findShortestPath(graph, startStation, endStation);
@@ -102,8 +84,6 @@ public class RoutingBenchmark {
         return endTime - startTime;
     }
 
-    // Benchmark the Dijkstra with penalty algorithm
-    // Returns execution time in nanoseconds
     public long benchmarkDijkstraWithPenalty() {
         long startTime = System.nanoTime();
         DijkstraWithPenalty.findPath(graph, startStation, endStation, 1.0);
@@ -111,7 +91,6 @@ public class RoutingBenchmark {
         return endTime - startTime;
     }
 
-    // Main method to run the benchmarks
     public static void main(String[] args) {
         RoutingBenchmark benchmark = new RoutingBenchmark();
         benchmark.runAllBenchmarks();

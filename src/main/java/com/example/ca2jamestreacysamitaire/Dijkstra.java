@@ -3,7 +3,6 @@ package com.example.ca2jamestreacysamitaire;
 import java.util.*;
 
 class Dijkstra {
-    // Finds the shortest path (by distance) between two stations
     public static List<String> findShortestPath(Graph graph, String start, String end) {
         Map<String, Double> distances = new HashMap<>();
         Map<String, String> previousStations = new HashMap<>();
@@ -35,7 +34,6 @@ class Dijkstra {
             }
         }
 
-        // Reconstruct shortest path by backtracking from the end station
         LinkedList<String> path = new LinkedList<>();
         for (String station = end; station != null; station = previousStations.get(station)) {
             path.addFirst(station);

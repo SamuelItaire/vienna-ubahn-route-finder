@@ -3,7 +3,6 @@ package com.example.ca2jamestreacysamitaire;
 import java.util.*;
 
 class DijkstraWithPenalty {
-    // Finds the shortest path between two stations, penalizing line changes
     public static List<String> findPath(Graph graph, String start, String end, double penalty) {
         class NodeState {
             String stationName;
@@ -44,7 +43,7 @@ class DijkstraWithPenalty {
             for (Edge edge : graph.get(current.stationName).edges) {
                 double cost = edge.distance;
                 if (current.currentLine != null && !current.currentLine.equals(edge.line)) {
-                    cost += penalty; // Apply penalty for line change
+                    cost += penalty;
                 }
 
                 List<String> newPath = new ArrayList<>(current.pathSoFar);
@@ -59,6 +58,6 @@ class DijkstraWithPenalty {
             }
         }
 
-        return List.of(); // No path found
+        return List.of();
     }
 }

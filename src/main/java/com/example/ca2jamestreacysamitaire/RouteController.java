@@ -65,7 +65,6 @@ public class RouteController {
     private double minLat, maxLat;
     private double minLon, maxLon;
 
-    // Initializes the controller, loads data and sets up the UI components
     @FXML
     public void initialize() {
 
@@ -108,11 +107,9 @@ public class RouteController {
         waypointsList.setItems(FXCollections.observableArrayList());
         avoidList.setItems(FXCollections.observableArrayList());
 
-        // Bind canvas size to its parent pane size
         mapCanvas.widthProperty().bind(mapPane.widthProperty());
         mapCanvas.heightProperty().bind(mapPane.heightProperty());
 
-        // Add listener to redraw map when canvas size changes
         mapCanvas.widthProperty().addListener((obs, oldVal, newVal) -> {
             drawEmptyMap();
         });
@@ -127,7 +124,6 @@ public class RouteController {
         gc.fillRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
     }
 
-    // Calculates the geographic boundaries of the map based on station coordinates
     private void calculateMapBoundaries() {
         minLat = Double.MAX_VALUE;
         maxLat = Double.MIN_VALUE;
@@ -150,59 +146,45 @@ public class RouteController {
         maxLon += lonPadding;
     }
 
-    // Converts geographic longitude to X coordinate on the canvas
     private double mapX(double longitude, double width) {
         return width * (longitude - minLon) / (maxLon - minLon);
     }
 
-    // Converts geographic latitude to Y coordinate on the canvas (inverts Y axis)
     private double mapY(double latitude, double height) {
         return height * (1 - (latitude - minLat) / (maxLat - minLat));
     }
 
-    // Calculates the aspect ratio to maintain accurate map proportions
     private double calculateAspectRatio() {
-        // Calculate the width and height of the geographic area in degrees
         double lonDiff = maxLon - minLon;
         double latDiff = maxLat - minLat;
 
-        // Convert to approximate distances (at Vienna's latitude ~48°)
-        // 1 degree of longitude at 48° latitude is about 74 km
-        // 1 degree of latitude is about 111 km
         double cosLat = Math.cos(Math.toRadians((maxLat + minLat) / 2));
-        double lonDistanceFactor = 111.0 * cosLat; // km per degree longitude at this latitude
-        double latDistanceFactor = 111.0; // km per degree latitude
+        double lonDistanceFactor = 111.0 * cosLat;
+        double latDistanceFactor = 111.0;
 
-        // Calculate actual distances
         double widthKm = lonDiff * lonDistanceFactor;
         double heightKm = latDiff * latDistanceFactor;
 
-        // Return width/height ratio
         return widthKm / heightKm;
     }
 
-    // Draws the base map with all stations and connections
     private void drawEmptyMap() {
         GraphicsContext gc = mapCanvas.getGraphicsContext2D();
 
         double canvasWidth = mapCanvas.getWidth();
         double canvasHeight = mapCanvas.getHeight();
 
-        // Calculate the aspect ratio for accurate map scaling
         double mapAspectRatio = calculateAspectRatio();
         double canvasAspectRatio = canvasWidth / canvasHeight;
 
-        // Determine the actual drawing area to maintain correct proportions
         double drawWidth, drawHeight;
         double offsetX = 0, offsetY = 0;
 
         if (canvasAspectRatio > mapAspectRatio) {
-            // Canvas is wider than needed - use full height and center horizontally
             drawHeight = canvasHeight;
             drawWidth = drawHeight * mapAspectRatio;
             offsetX = (canvasWidth - drawWidth) / 2;
         } else {
-            // Canvas is taller than needed - use full width and center vertically
             drawWidth = canvasWidth;
             drawHeight = drawWidth / mapAspectRatio;
             offsetY = (canvasHeight - drawHeight) / 2;
@@ -213,19 +195,15 @@ public class RouteController {
 
         gc.setLineWidth(1.0);
 
-        // Draw all connections
         for (Station station : graph.getAllStations()) {
             for (Edge edge : station.edges) {
                 if (station.name.compareTo(edge.target.name) < 0) {
-                    // Map coordinates to the adjusted drawing area
                     double x1 = mapX(station.lon, drawWidth) + offsetX;
                     double y1 = mapY(station.lat, drawHeight) + offsetY;
                     double x2 = mapX(edge.target.lon, drawWidth) + offsetX;
                     double y2 = mapY(edge.target.lat, drawHeight) + offsetY;
 
-                    // Use line-specific colors with transparency
                     Color lineColor = lineColors.getOrDefault(edge.line, Color.GRAY);
-                    // Create a slightly transparent version of the color
                     Color transparentColor = new Color(
                         lineColor.getRed(), 
                         lineColor.getGreen(), 
@@ -239,12 +217,10 @@ public class RouteController {
             }
         }
 
-        // Then draw a dot for each station
         for (Station station : graph.getAllStations()) {
             double x = mapX(station.lon, drawWidth) + offsetX;
             double y = mapY(station.lat, drawHeight) + offsetY;
 
-            // Draw a small circle for each station
             double markerSize = Math.max(3, Math.min(6, canvasWidth / 200));
             double halfMarker = markerSize / 2;
 
@@ -255,7 +231,6 @@ public class RouteController {
         }
     }
 
-    // Adds a station to the waypoints list if it's not already there
     @FXML
     public void handleAddWaypoint() {
         String waypointStation = waypointBox.getValue();
@@ -268,7 +243,6 @@ public class RouteController {
         }
     }
 
-    // Removes the selected station from the waypoints list
     @FXML
     public void handleRemoveWaypoint() {
         String selectedStation = waypointsList.getSelectionModel().getSelectedItem();
@@ -278,7 +252,6 @@ public class RouteController {
         }
     }
 
-    // Adds a station to the avoid list if it's not already there
     @FXML
     public void handleAddAvoid() {
         String avoidStation = avoidBox.getValue();
@@ -291,7 +264,6 @@ public class RouteController {
         }
     }
 
-    // Removes the selected station from the avoid list
     @FXML
     public void handleRemoveAvoid() {
         String selectedStation = avoidList.getSelectionModel().getSelectedItem();
@@ -301,7 +273,6 @@ public class RouteController {
         }
     }
 
-    // Main method that handles the Find Route button click and calls the appropriate routing algorithm
     @FXML
     public void handleFindRoute() {
         String startStation = startBox.getValue();
@@ -339,16 +310,12 @@ public class RouteController {
             findRouteWithDijkstra(startStation, endStation, waypointStations, stationsToAvoid);
         }
 
-        // Add a green overlay to highlight the map area
         GraphicsContext gc = mapCanvas.getGraphicsContext2D();
 
-        // We don't need to recalculate the drawing area here since drawRoute already does that
-        // and the green overlay should be applied to the entire canvas as a background effect
-        gc.setFill(Color.rgb(144, 238, 144, 0.2)); // Light green with 20% opacity
+        gc.setFill(Color.rgb(144, 238, 144, 0.2));
         gc.fillRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
     }
 
-    // Visualizes a route on the map by drawing colored lines between stations
     private void drawRoute(List<String> route) {
         if (route == null || route.size() < 2) {
             return;
@@ -360,21 +327,17 @@ public class RouteController {
         double canvasWidth = mapCanvas.getWidth();
         double canvasHeight = mapCanvas.getHeight();
 
-        // Calculate the aspect ratio for accurate map scaling
         double mapAspectRatio = calculateAspectRatio();
         double canvasAspectRatio = canvasWidth / canvasHeight;
 
-        // Determine the actual drawing area to maintain correct proportions
         double drawWidth, drawHeight;
         double offsetX = 0, offsetY = 0;
 
         if (canvasAspectRatio > mapAspectRatio) {
-            // Canvas is wider than needed - use full height and center horizontally
             drawHeight = canvasHeight;
             drawWidth = drawHeight * mapAspectRatio;
             offsetX = (canvasWidth - drawWidth) / 2;
         } else {
-            // Canvas is taller than needed - use full width and center vertically
             drawWidth = canvasWidth;
             drawHeight = drawWidth / mapAspectRatio;
             offsetY = (canvasHeight - drawHeight) / 2;
@@ -400,7 +363,6 @@ public class RouteController {
                 gc.setStroke(lineColor);
                 gc.setLineWidth(3.0);
 
-                // Map coordinates to the adjusted drawing area
                 double x1 = mapX(currentStation.lon, drawWidth) + offsetX;
                 double y1 = mapY(currentStation.lat, drawHeight) + offsetY;
                 double x2 = mapX(nextStation.lon, drawWidth) + offsetX;
@@ -422,7 +384,6 @@ public class RouteController {
         }
     }
 
-    // Creates a hierarchical display of the route organized by U-Bahn lines
     private void updateRouteTreeView(List<String> route, String algorithm) {
         if (route == null || route.isEmpty()) {
             routeTreeView.setRoot(new TreeItem<>("No valid route found"));
@@ -453,7 +414,6 @@ public class RouteController {
                 }
             }
 
-            // Create a new line item when the line changes
             if (lineName != null && !lineName.equals(currentLineName)) {
                 currentLineName = lineName;
 
@@ -478,7 +438,6 @@ public class RouteController {
         routeTreeView.setRoot(rootItem);
     }
 
-    // Calculates and displays statistics about the route (distance, stations, line changes)
     private void updateRouteStatistics(List<String> route) {
         if (route == null || route.size() < 2) {
             distanceLabel.setText("0.0 km");
@@ -516,15 +475,12 @@ public class RouteController {
         changesLabel.setText(Integer.toString(lineChanges));
     }
 
-    // Finds a route with the fewest number of stations using BFS algorithm
     private void findRouteWithBFS(String start, String end, List<String> waypoints, Set<String> stationsToAvoid) {
         List<String> completeRoute;
 
         if (waypoints.isEmpty()) {
-            // Direct route without waypoints
             completeRoute = findBFSPath(start, end, stationsToAvoid);
         } else {
-            // Route through waypoints in order
             completeRoute = new ArrayList<>();
             completeRoute.add(start);
 
@@ -567,7 +523,6 @@ public class RouteController {
         updateRouteStatistics(completeRoute);
     }
 
-    // Implements BFS algorithm to find the path with fewest stations between two points
     private List<String> findBFSPath(String start, String end, Set<String> stationsToAvoid) {
         Queue<List<String>> pathQueue = new LinkedList<>();
         Set<String> visitedStations = new HashSet<>();
@@ -600,15 +555,12 @@ public class RouteController {
         return List.of();
     }
 
-    // Finds multiple possible routes using DFS algorithm
     private void findRouteWithDFS(String start, String end, List<String> waypoints, Set<String> stationsToAvoid) {
         List<List<String>> allPossibleRoutes;
 
         if (waypoints.isEmpty()) {
-            // Find up to 5 routes without waypoints
             allPossibleRoutes = findDFSPaths(start, end, stationsToAvoid, 5);
         } else {
-            // Route through waypoints in order
             List<String> singleRoute = new ArrayList<>();
             singleRoute.add(start);
 
@@ -665,7 +617,6 @@ public class RouteController {
         updateRouteStatistics(firstRoute);
     }
 
-    // Finds multiple paths between two stations using DFS with a limit on the number of paths
     private List<List<String>> findDFSPaths(String start, String end, Set<String> stationsToAvoid, int limit) {
         List<List<String>> allPaths = new ArrayList<>();
 
@@ -675,7 +626,6 @@ public class RouteController {
         return allPaths;
     }
 
-    // Recursive helper method for DFS that explores all possible paths using backtracking
     private void dfsHelper(Graph graph, String currentStation, String endStation, 
                           Set<String> visitedStations, List<String> currentPath, 
                           List<List<String>> allPaths, Set<String> stationsToAvoid, int limit) {
@@ -708,15 +658,12 @@ public class RouteController {
         visitedStations.remove(currentStation);
     }
 
-    // Finds the shortest route in terms of distance using Dijkstra's algorithm
     private void findRouteWithDijkstra(String start, String end, List<String> waypoints, Set<String> stationsToAvoid) {
         List<String> shortestRoute;
 
         if (waypoints.isEmpty()) {
-            // Direct route without waypoints
             shortestRoute = findDijkstraPath(start, end, stationsToAvoid);
         } else {
-            // Route through waypoints in order
             shortestRoute = new ArrayList<>();
             shortestRoute.add(start);
 
@@ -759,7 +706,6 @@ public class RouteController {
         updateRouteStatistics(shortestRoute);
     }
 
-    // Implements Dijkstra's algorithm to find the shortest path between two stations
     private List<String> findDijkstraPath(String start, String end, Set<String> stationsToAvoid) {
         Map<String, Double> distances = new HashMap<>();
         Map<String, String> previousStations = new HashMap<>();
@@ -807,16 +753,13 @@ public class RouteController {
         return shortestPath;
     }
 
-    // Finds the shortest route while considering penalties for line changes
     private void findRouteWithDijkstraPenalty(String start, String end, List<String> waypoints, 
                                              Set<String> stationsToAvoid, double penalty) {
         List<String> optimalRoute;
 
         if (waypoints.isEmpty()) {
-            // Direct route without waypoints
             optimalRoute = findDijkstraPenaltyPath(start, end, stationsToAvoid, penalty);
         } else {
-            // Route through waypoints in order
             optimalRoute = new ArrayList<>();
             optimalRoute.add(start);
 
@@ -861,7 +804,6 @@ public class RouteController {
         updateRouteStatistics(optimalRoute);
     }
 
-    // Implements Dijkstra's algorithm with line change penalties
     private List<String> findDijkstraPenaltyPath(String start, String end, Set<String> stationsToAvoid, double penalty) {
         if (stationsToAvoid.isEmpty()) {
             return DijkstraWithPenalty.findPath(graph, start, end, penalty);
